@@ -4,62 +4,230 @@
 <title>Vincent Roblox Portfolio</title>
 
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #111;
+    background: #050505;
     color: white;
-    font-family: Arial;
-    text-align: center;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        #ffcc00,
+        #ff5500,
+        #5500ff,
+        #00ffff
+    );
+    animation: move 10s infinite linear;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+@keyframes move {
+    0% {
+        transform: translate(-20%, -20%);
+    }
+    100% {
+        transform: translate(20%, 20%);
+    }
+}
+
+
+header {
+    padding: 80px 20px;
+    text-align:center;
 }
 
 h1 {
+    font-size: 60px;
     color: gold;
+    animation: glow 2s infinite alternate;
 }
 
-.box {
-    background: #222;
-    margin: 20px;
-    padding: 20px;
-    border-radius: 15px;
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px gold;
+    }
+    to {
+        text-shadow: 0 0 40px orange;
+    }
 }
+
+
+.card {
+    width:80%;
+    max-width:900px;
+    margin:40px auto;
+    padding:30px;
+    background:#151515;
+    border-radius:20px;
+    border:1px solid #333;
+    transition:0.4s;
+    animation: fade 1s;
+}
+
+
+.card:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 30px gold;
+}
+
+
+@keyframes fade {
+    from {
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+.button {
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 30px;
+    background:#5865F2;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.button:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 20px #5865F2;
+}
+
+
+.project {
+    margin:20px;
+    padding:20px;
+    background:#222;
+    border-radius:15px;
+}
+
+
+img {
+    width:80%;
+    border-radius:15px;
+}
+
 </style>
 
 </head>
 
+
 <body>
 
+
+<header>
 <h1>Vincent's Roblox Portfolio</h1>
+<p>Roblox Builder | Game Developer | Tester</p>
 
-<div class="box">
+<a class="button" href="https://discord.com">
+Contact Me On Discord
+</a>
+
+</header>
+
+
+
+<div class="card">
+
 <h2>About Me</h2>
+
 <p>
-Roblox Studio developer creating games, maps, and experiences.
+I create Roblox experiences, maps, and game designs.
+I specialize in building unique worlds and improving games.
 </p>
+
 </div>
 
-<div class="box">
+
+
+
+<div class="card">
+
+<h2>My Projects</h2>
+
+
+<div class="project">
+
+<h3>Project Name</h3>
+
+<p>
+Description of your Roblox project here.
+</p>
+
+<img src="">
+
+</div>
+
+
+
+<div class="project">
+
+<h3>Project Name 2</h3>
+
+<p>
+Another Roblox creation.
+</p>
+
+<img src="">
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
 <h2>Skills</h2>
+
 <p>
-Roblox Studio<br>
-Building<br>
-Map Design<br>
-Testing<br>
-Scripting
+🔥 Roblox Studio<br>
+🔥 Map Building<br>
+🔥 Game Testing<br>
+🔥 UI Design<br>
+🔥 Learning Lua
 </p>
+
 </div>
 
-<div class="box">
-<h2>Projects</h2>
-<p>
-My Roblox projects will appear here soon.
-</p>
-</div>
 
-<div class="box">
+
+
+<div class="card">
+
 <h2>Contact</h2>
-<p>
-Discord: YourName
-</p>
+
+<a class="button" href="https://discord.com">
+Discord
+</a>
+
 </div>
+
 
 </body>
 </html>

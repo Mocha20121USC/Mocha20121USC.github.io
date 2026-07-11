@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 
-<title>Vincent Roblox Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vincent | Roblox Developer Portfolio</title>
 
 <style>
 
@@ -10,270 +14,247 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    scroll-behavior:smooth;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
+
     background:#050505;
     color:white;
-    font-family:Arial, sans-serif;
     overflow-x:hidden;
+
 }
 
 
-/* Moving background */
+/* CODE BACKGROUND */
 
-body::before {
-    content:"";
+.code-bg {
+
     position:fixed;
-    width:200%;
-    height:200%;
-    background:linear-gradient(
-        45deg,
-        gold,
-        orange,
-        purple,
-        cyan
-    );
-    opacity:0.12;
-    animation:bgmove 12s infinite linear;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
     z-index:-1;
-}
-
-
-@keyframes bgmove {
-
-0% {
-transform:translate(-20%,-20%);
-}
-
-100% {
-transform:translate(20%,20%);
-}
+    opacity:0.12;
+    overflow:hidden;
 
 }
 
+.code-bg span {
+
+    color:#d4af37;
+    display:block;
+    font-family:monospace;
+    font-size:18px;
+    animation:move 12s linear infinite;
+
+}
+
+@keyframes move {
+
+    from {
+        transform:translateY(100vh);
+    }
+
+    to {
+        transform:translateY(-120vh);
+    }
+
+}
 
 
-/* Header */
+/* HEADER */
 
 header {
 
-text-align:center;
-padding:80px 20px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
 
 }
 
 
-h1 {
+.hero h1 {
 
-font-size:60px;
-color:gold;
-animation:glow 2s infinite alternate;
-
-}
-
-
-@keyframes glow {
-
-from {
-text-shadow:0 0 10px gold;
-}
-
-to {
-text-shadow:0 0 50px orange;
-}
+    font-size:70px;
+    color:#d4af37;
+    text-shadow:0 0 25px #d4af37;
+    animation:fade 2s;
 
 }
 
 
+.hero h2 {
 
-.avatar {
-
-width:220px;
-height:220px;
-border-radius:50%;
-border:5px solid gold;
-margin:30px;
-animation:float 3s infinite ease-in-out;
-box-shadow:0 0 40px gold;
+    margin-top:20px;
+    font-size:30px;
 
 }
 
 
+.hero p {
 
-@keyframes float {
-
-0% {
-transform:translateY(0);
-}
-
-50% {
-transform:translateY(-25px);
-}
-
-100% {
-transform:translateY(0);
-}
+    margin-top:20px;
+    color:#ccc;
+    font-size:18px;
 
 }
-
-
-
-/* Cards */
-
-
-.card {
-
-width:85%;
-max-width:900px;
-margin:40px auto;
-padding:35px;
-background:#151515;
-border-radius:25px;
-border:1px solid #333;
-transition:.4s;
-animation:appear 1s;
-
-}
-
-
-
-.card:hover {
-
-transform:scale(1.04);
-box-shadow:0 0 35px gold;
-
-}
-
-
-
-@keyframes appear {
-
-from {
-
-opacity:0;
-transform:translateY(40px);
-
-}
-
-to {
-
-opacity:1;
-transform:translateY(0);
-
-}
-
-}
-
-
-
-/* Buttons */
 
 
 .button {
 
-display:inline-block;
-padding:15px 35px;
-margin-top:20px;
-background:#5865F2;
-color:white;
-text-decoration:none;
-border-radius:12px;
-font-size:20px;
-transition:.3s;
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:#d4af37;
+    color:black;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
 
 }
-
 
 
 .button:hover {
 
-transform:scale(1.1);
-box-shadow:0 0 25px #5865F2;
+    transform:scale(1.1);
+    box-shadow:0 0 30px #d4af37;
 
 }
 
 
 
-/* Projects */
+/* SECTIONS */
 
 
-.project {
+section {
 
-background:#222;
-padding:25px;
-margin:20px;
-border-radius:20px;
-transition:.3s;
+    padding:80px 10%;
+    text-align:center;
+
+}
+
+
+.title {
+
+    font-size:45px;
+    color:#d4af37;
+    margin-bottom:40px;
 
 }
 
 
 
-.project:hover {
+/* CARDS */
 
-transform:translateY(-10px);
-box-shadow:0 0 25px gold;
+
+.container {
+
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+
+}
+
+
+.card {
+
+    background:#111;
+    border:1px solid #d4af37;
+    border-radius:20px;
+    width:300px;
+    padding:30px;
+    transition:.4s;
+    box-shadow:0 0 20px #000;
+
+}
+
+
+.card:hover {
+
+    transform:translateY(-15px);
+    box-shadow:0 0 30px #d4af37;
+
+}
+
+
+.card h3 {
+
+    color:#d4af37;
+    margin-bottom:15px;
+
+}
+
+
+.card p {
+
+    color:#ccc;
+    line-height:1.6;
 
 }
 
 
 
-.project img {
-
-width:100%;
-border-radius:15px;
-
-}
+/* ABOUT */
 
 
+.profile {
 
-/* Skills */
-
-
-.skill {
-
-display:inline-block;
-background:#222;
-padding:12px 20px;
-margin:8px;
-border-radius:20px;
-transition:.3s;
-
-}
-
-
-.skill:hover {
-
-transform:translateY(-8px);
-box-shadow:0 0 20px gold;
+    max-width:800px;
+    margin:auto;
+    background:#111;
+    padding:40px;
+    border-radius:20px;
+    border:1px solid #d4af37;
 
 }
 
 
 
-.hire {
+/* TERMINAL */
 
-border:2px solid gold;
+
+.terminal {
+
+    background:#000;
+    border:2px solid #d4af37;
+    padding:30px;
+    border-radius:15px;
+    text-align:left;
+    font-family:monospace;
+    color:#00ff99;
+
+}
+
+
+.terminal span {
+
+    color:#d4af37;
 
 }
 
 
 
-h2 {
-
-color:gold;
-font-size:35px;
-margin-bottom:15px;
-
-}
+/* ANIMATION */
 
 
-p {
+@keyframes fade {
 
-font-size:18px;
-line-height:1.6;
+    from {
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 
 }
 
@@ -284,195 +265,465 @@ line-height:1.6;
 </head>
 
 
-
 <body>
+
+
+<div class="code-bg">
+
+<span>
+local game = RobloxStudio<br>
+function createGame()<br>
+print("Building amazing experiences")<br>
+end
+</span>
+
+<span>
+Workspace.Part.Anchored = true<br>
+Script.Parent.Enabled = true<br>
+DeveloperMode = true
+</span>
+
+<span>
+local player = game.Players.LocalPlayer<br>
+UI Design Loading...<br>
+Scripting System Online
+</span>
+
+</div>
+
 
 
 <header>
 
 
+<div class="hero">
+
+
 <h1>
-Vincent's Roblox Portfolio
+VINCENT
 </h1>
 
 
-<img class="avatar" src="https://www.roblox.com/avatar-thumbnail/image?userId=1538790865&width=420&height=420&format=png">
-
-
 <h2>
-Roblox Developer
+Roblox Game Developer
 </h2>
 
 
 <p>
-Builder • Tester • Game Designer
+Building games, maps, systems and experiences inside Roblox Studio.
 </p>
 
 
-
-<a class="button" href="YOUR_DISCORD_INVITE">
-Contact Me
+<a class="button" href="#about">
+View Portfolio
 </a>
 
 
+</div>
+
+
 </header>
+<section id="about">
 
-
-
-
-
-<div class="card">
-
-<h2>
+<h2 class="title">
 About Me
 </h2>
 
 
+<div class="profile">
+
 <p>
-
-I create Roblox experiences, maps, and game ideas.
-I enjoy building unique worlds and helping games become better.
-
+Hello, I am Vincent. I am a Roblox developer focused on creating
+high-quality games, maps, and interactive experiences.
 </p>
 
+<br>
+
+<p>
+I enjoy learning scripting, designing environments,
+and creating projects that players can enjoy.
+</p>
 
 </div>
 
+</section>
 
+
+
+<section>
+
+<h2 class="title">
+Developer Profile
+</h2>
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h3>
+Roblox
+</h3>
+
+<p>
+Username:
+<br>
+<strong>Fatdog20121</strong>
+</p>
+
+</div>
 
 
 
 <div class="card">
 
-
-<h2>
-🔥 My Projects
-</h2>
-
-
-
-<div class="project">
-
 <h3>
-Project 1
+Discord
 </h3>
 
 <p>
-Add your Roblox game description here.
+Contact:
+<br>
+<strong>Vincent_3214</strong>
 </p>
 
-
 </div>
-
-
-
-
-<div class="project">
-
-<h3>
-Project 2
-</h3>
-
-<p>
-Add another Roblox creation here.
-</p>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
 
 
 
 <div class="card">
 
+<h3>
+Status
+</h3>
 
-<h2>
-Skills
+<p>
+Learning Developer
+<br>
+Building Future Games
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+
+<h2 class="title">
+My Skills
 </h2>
 
 
-<div class="skill">
-Roblox Studio
-</div>
+<div class="container">
 
 
-<div class="skill">
-Building
-</div>
+<div class="card">
 
+<h3>
+🎮 Roblox Studio
+</h3>
 
-<div class="skill">
-Map Design
-</div>
-
-
-<div class="skill">
-Game Testing
-</div>
-
-
-<div class="skill">
-Lua Learning
-</div>
-
+<p>
+Creating maps, environments,
+and game systems.
+</p>
 
 </div>
 
 
 
+<div class="card">
+
+<h3>
+💻 Scripting
+</h3>
+
+<p>
+Learning Lua scripting and
+building game mechanics.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+🏗 Building
+</h3>
+
+<p>
+Designing detailed worlds,
+structures, and maps.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+🎨 UI Design
+</h3>
+
+<p>
+Creating clean interfaces
+and player experiences.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
 
 
 
 
-<div class="card hire">
+<section>
 
 
-<h2>
-🚀 Hire Me
+<h2 class="title">
+Developer Terminal
 </h2>
+
+
+<div class="terminal">
 
 
 <p>
-
-Looking for someone to help with your Roblox game?
-
-I can help with building, testing, ideas, and improving experiences.
-
+<span>
+&gt;
+</span>
+Loading Vincent Developer Profile...
 </p>
 
 
-<a class="button" href="YOUR_DISCORD_INVITE">
-Hire Me
+<p>
+<span>
+&gt;
+</span>
+Roblox Studio: ONLINE
+</p>
+
+
+<p>
+<span>
+&gt;
+</span>
+Building Skills: ACTIVE
+</p>
+
+
+<p>
+<span>
+&gt;
+</span>
+Future Games: IN DEVELOPMENT
+</p>
+
+
+<p>
+<span>
+&gt;
+</span>
+System Status: READY
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section>
+
+
+<h2 class="title">
+Projects
+</h2>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h3>
+Project 01
+</h3>
+
+<p>
+Coming Soon...
+<br>
+A Roblox experience currently being developed.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+Project 02
+</h3>
+
+<p>
+Coming Soon...
+<br>
+New maps, systems and gameplay.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+Project 03
+</h3>
+
+<p>
+Future Release
+<br>
+More projects will appear here.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+<section>
+
+<h2 class="title">
+Developer Stats
+</h2>
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h3>
+01
+</h3>
+
+<p>
+Roblox Developer
+<br>
+Profile
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+05+
+</h3>
+
+<p>
+Skills Being
+<br>
+Developed
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+∞
+</h3>
+
+<p>
+Ideas For
+<br>
+Future Games
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+
+<h2 class="title">
+Contact
+</h2>
+
+
+<div class="profile">
+
+
+<p>
+Interested in working together?
+</p>
+
+
+<br>
+
+
+<a class="button" href="#">
+Discord: Vincent_3214
 </a>
 
 
 </div>
 
 
+</section>
 
 
 
-<div class="card">
+
+<footer>
 
 
-<h2>
-Contact
-</h2>
+<p style="
+text-align:center;
+padding:40px;
+color:#777;
+">
 
+© 2026 Vincent | Roblox Developer Portfolio
 
-<p>
-Discord: Vincent_2314
 </p>
 
 
-</div>
+</footer>
 
 
 
